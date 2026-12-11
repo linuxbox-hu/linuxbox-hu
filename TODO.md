@@ -136,5 +136,16 @@ length/style baseline).
   the post; Dovecot 2.4 and systemd inside Docker need care, Vagrant is the safer fallback. Keep real
   domains, hostnames and Vault-sourced routing out of the post. Could become a series with the deliverability
   posts (DMARC record for Hotmail/Outlook, SES custom MAIL FROM, forged own-domain spam with Rspamd).
+- [ ] **Tool review: Warpgate** (https://github.com/warp-tech/warpgate) - a new post type for the site: a
+  hands-on review of a tool/software after a sandbox test, not a how-to for something already in use. Warpgate
+  is a self-hosted bastion/gateway (SSH, HTTPS, and database protocols as far as I know, with session
+  logging and recording and per-user access, no client-side software). Verify the feature list against the
+  README before writing. Plan: run it in a throwaway Docker container or Vagrant VM (same sandbox approach as
+  the email server idea above), put one or two test target hosts behind it, then judge install effort,
+  user/target/role model, auth options (SSO, 2FA), session recording and audit, resource use, how it fits a
+  small homelab vs. alternatives (plain ssh jump host, Teleport, etc.), and what annoyed me. Settle the
+  review format first (short verdict up front, what was tested and how, pros/cons, who it's for) and pick a
+  category/tag for review posts (e.g. `review`) so later ones stay consistent. Nothing from the real
+  infrastructure (hosts, users, keys) goes into the post, sandbox only.
 - [ ] **MikroTik RouterOS tricks series** - continuing the existing DNS adlist post: static DNS entries via
   the API, NAT port-forward automation, router as an NTP server
