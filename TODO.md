@@ -123,5 +123,18 @@ length/style baseline).
   work" debugging stories, could work as standalone posts too
 - [ ] **Firefox HSTS cache reset trick** - deleting `SiteSecurityServiceState.bin` when the browser gets stuck
   on a certificate it thinks is stale
+- [ ] **A full email server with Ansible, tried out in a sandbox first** - walk through the homelab
+  `setup_email-server` role (`kecsi-san/homelab`, `roles/setup_email-server`: Postfix + Dovecot 2.4 +
+  Rspamd + OpenDMARC, DKIM, DANE outbound TLS, PAM/Maildir mailboxes, multi-domain virtual map via
+  `mailbox_users`) and show it running in a throwaway test environment (Docker container, or Vagrant, the
+  typical Ansible test setup) before touching a real host. Ideas to cover: a minimal inventory with
+  `example.com`-style placeholder domains, a test user (the role expects system users to exist already),
+  self-signed or staging certs since certbot reuse needs `setup_apache2`, sending/receiving a test mail
+  locally, checking the DKIM signature and Rspamd headers, and what can't be tested in a sandbox (real
+  DNS/PTR, DANE, port 25 reachability, deliverability). Open questions: the role has no Molecule scenario
+  yet, so building one (Docker driver, systemd-enabled image) may be worth doing first and could be part of
+  the post; Dovecot 2.4 and systemd inside Docker need care, Vagrant is the safer fallback. Keep real
+  domains, hostnames and Vault-sourced routing out of the post. Could become a series with the deliverability
+  posts (DMARC record for Hotmail/Outlook, SES custom MAIL FROM, forged own-domain spam with Rspamd).
 - [ ] **MikroTik RouterOS tricks series** - continuing the existing DNS adlist post: static DNS entries via
   the API, NAT port-forward automation, router as an NTP server
