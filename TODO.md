@@ -93,6 +93,10 @@ Known gaps and planned work around the switch to the Chirpy Hugo theme (`geekifa
   RSS summaries (now escaping `&`/`<`) differ. v0.170.0 dropped the extended edition, so both boxes now
   install the standard `hugo_0.170.0_linux-amd64.deb` (checksum verified); Dart Sass is the prerequisite
   (server 1.102.0, local 1.97.2). The first deploy on 0.170.0 succeeded.
+- [x] ~~Hugo v0.170.0 -> v0.173.0 upgrade (EC2 server)~~ - done (2026-12-23). Test build compared unminified
+  output: fixed `ftp://` links in one old post's RSS summaries, one summary escaping fix, otherwise only cosmetic
+  differences. One warning: the theme's `post-description.html` uses the deprecated `.Params.description`.
+  Local dev box still on v0.170.0.
 
 ## Article ideas
 
