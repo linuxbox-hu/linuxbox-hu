@@ -14,10 +14,15 @@ hugo server                  # serve locally with live reload
 hugo --gc --minify           # production build, output in public/
 ```
 
+## Contributing
+
+Post ideas and drafts are welcome as pull requests, see [CONTRIBUTING.md](CONTRIBUTING.md) (in Hungarian).
+
 ## Deployment
 
-The site is deployed by pulling this repo on the production host and running a Hugo build there
-(served by Apache) — there is no CI/CD pipeline or GitHub Pages involved.
+Every push to `main` deploys automatically: a GitHub Actions workflow
+([deploy.yml](.github/workflows/deploy.yml)) connects to the production host over SSH, updates the
+checkout and runs a Hugo build there (served by Apache). GitHub Pages is not involved.
 
 ## License
 
